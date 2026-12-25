@@ -49,11 +49,15 @@ flowchart TD
 需要 **Python 3.12+**。
 
 ```powershell
-# 直接从 Gitee 仓库安装
+# 从 GitHub 安装
+pip install git+https://github.com/hqh0421/qianzhi-harness.git
+
+# 或从 Gitee 镜像安装（国内推荐）
 pip install git+https://gitee.com/xiaohuanghexiaofu/qianzhi-harness.git
 
 # 或本地克隆开发安装
-git clone https://gitee.com/xiaohuanghexiaofu/qianzhi-harness.git
+git clone https://github.com/hqh0421/qianzhi-harness.git
+# 国内镜像：git clone https://gitee.com/xiaohuanghexiaofu/qianzhi-harness.git
 cd qianzhi-harness
 pip install -e ".[dev]"
 ```

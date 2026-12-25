@@ -37,8 +37,9 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://gitee.com/xiaohuanghexiaofu/qianzhi-harness"
-Repository = "https://gitee.com/xiaohuanghexiaofu/qianzhi-harness"
+Homepage = "https://github.com/hqh0421/qianzhi-harness"
+Repository = "https://github.com/hqh0421/qianzhi-harness"
+Mirror = "https://gitee.com/xiaohuanghexiaofu/qianzhi-harness"
 Platform = "https://gitee.com/xiaohuanghexiaofu/qianzhi"
 
 [tool.setuptools.packages.find]
