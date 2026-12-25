@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qianzhi-harness"
+version = "0.2.0"
+description = "Zero-LangChain embedded Python Agent Runtime & Harness SDK from Qianzhi"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.12"
+authors = [
+  { name = "Qianzhi Contributors" },
+]
+keywords = ["agent", "ai-agent", "llm", "agent-harness", "runtime", "qianzhi"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+  "pydantic>=2.9",
+  "httpx>=0.27",
+  "aiosqlite>=0.20",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-asyncio>=0.24",
+  "ruff>=0.7",
+]
+
+[project.urls]
+Homepage = "https://gitee.com/xiaohuanghexiaofu/qianzhi-harness"
+Repository = "https://gitee.com/xiaohuanghexiaofu/qianzhi-harness"
+Platform = "https://gitee.com/xiaohuanghexiaofu/qianzhi"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
