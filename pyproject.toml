@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "qianzhi-harness"
 version = "0.2.0"
-description = "Zero-LangChain embedded Python Agent Runtime & Harness SDK from Qianzhi"
+description = "A thin, deterministic embedded Python Agent Runtime & Harness SDK"
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.12"
@@ -39,8 +39,7 @@ dev = [
 [project.urls]
 Homepage = "https://github.com/hqh0421/qianzhi-harness"
 Repository = "https://github.com/hqh0421/qianzhi-harness"
-Mirror = "https://gitee.com/xiaohuanghexiaofu/qianzhi-harness"
-Platform = "https://gitee.com/xiaohuanghexiaofu/qianzhi"
+Platform = "https://github.com/hqh0421/qianzhi"
 
 [tool.setuptools.packages.find]
 where = ["src"]
