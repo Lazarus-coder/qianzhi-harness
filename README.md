@@ -1,5 +1,7 @@
 # Qianzhi-Harness
 
+**简体中文 | [English](README.en.md)**
+
 > **全新设计的轻薄嵌入式 Python Agent Harness（v0.2.0 · Apache-2.0 · Python 3.12+）。**
 
 `qianzhi-harness` 抽离自千智（[Qianzhi](https://github.com/hqh0421/qianzhi)）AgentOS 平台的执行内核，专注于**轻薄、确定性、可进程内直嵌**：无需部署 PostgreSQL、Redis 或重型服务编排，核心仅依赖 `pydantic`、`httpx` 与 `aiosqlite`，即可直连 Ollama、OpenAI 兼容端点或自定义模型适配器，快速构建可控、可恢复的 Agent 应用。
@@ -13,6 +15,8 @@
 - **弱模型友好与三档策略（`profiles.py`）**：提供 `guarded` / `balanced` / `autonomous` 三档模型能力配置；针对小参数或本地模型自动启用工具参数软报错自修、工具数上限（`ToolBudgetCapMiddleware`）与更高结构化自修次数。
 - **嵌入式 SQLite 检查点与时间旅行**：内置 `SqliteAgentStore`（异步 WAL 模式），支持状态快照、人工审批挂起（HITL）与回放恢复。
 - **四大标准执行范式**：统一内核之上开箱即用 `run_react`、`run_plan_and_execute`、`run_structured_step` 与 `run_verify_refine`。
+
+Harness 提供执行与恢复原语，宿主应用仍负责权限、工具副作用、模型配置与真实流程验收。检查点不等同于进程崩溃后外部副作用的严格恰好一次保证。
 
 ---
 
@@ -57,6 +61,8 @@ pip install -e ".[dev]"
 ## 快速上手
 
 ### 1. 最小 ReAct Agent（直连 Ollama / OpenAI 兼容端点）
+
+运行前请启动 Ollama 并确保相应模型可用。
 
 ```python
 import asyncio
@@ -172,7 +178,8 @@ def verifier(candidate: str) -> VerifyVerdict:
 ```text
 qianzhi-harness/
 ├── assets/
-│   └── architecture.svg # 架构总览图
+│   ├── architecture.svg    # 中文架构总览图
+│   └── architecture.en.svg # 英文架构总览图
 ├── src/qianzhi_harness/
 │   ├── engine/          # 线性执行内核、消息、报文、钩子、审批挂起与内存存储
 │   ├── harness/         # 五层确定性 Harness 中间件栈、上下文修剪与预算控制
@@ -184,7 +191,8 @@ qianzhi-harness/
 ├── tests/               # 单元测试与 v0.2.0 范式/档位回归测试
 ├── pyproject.toml
 ├── LICENSE              # Apache License 2.0
-└── README.md
+├── README.md            # 中文
+└── README.en.md         # 英文
 ```
 
 ---
@@ -195,7 +203,7 @@ qianzhi-harness/
 # 运行单元测试
 pytest -v
 
-# 代码风格检查
+# 代码风格检查（如已安装 ruff）
 ruff check src tests
 ```
 
@@ -203,8 +211,8 @@ ruff check src tests
 
 ## 关联项目
 
-- [千智（Qianzhi）AgentOS 平台](https://github.com/hqh0421/qianzhi)：提供工作区隔离、RBAC、RAG/OCR、代码沙箱、RPA 与可视化工作流的开源自托管 AgentOS 平台。
+- [千智（Qianzhi）AgentOS 平台](https://github.com/hqh0421/qianzhi)：提供工作区隔离、RBAC、RAG/OCR、代码沙箱、RPA 与可视化工作流的自托管 AgentOS 平台（平台授权与 SDK 独立）。
 
 ## 开源许可（License）
 
-本项目基于 [Apache License 2.0](LICENSE) 开源发布。你可以自由地使用、修改、分发以及在商业项目中集成 `qianzhi-harness`。
+本项目基于 [Apache License 2.0](LICENSE) 开源发布。在遵守许可条款的前提下，你可以使用、修改、分发以及在商业项目中集成 `qianzhi-harness`。
