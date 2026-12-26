@@ -192,7 +192,7 @@ qianzhi-harness/
 ├── pyproject.toml
 ├── LICENSE              # Apache License 2.0
 ├── README.md            # 英文
-└── README.zh-CN.md         # 英文
+└── README.zh-CN.md      # 中文
 ```
 
 ---
